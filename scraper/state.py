@@ -11,7 +11,7 @@ from .parse import Event
 
 PARIS = ZoneInfo("Europe/Paris")
 
-CONTENT_KEYS = ("start", "end", "title", "description")
+CONTENT_KEYS = ("start", "end", "title", "description", "location")
 MIN_PREV_FUTURE = 4      # only apply the drop check when the last run had at least this many
 MAX_DROP_RATIO = 0.5     # fail when future events fall below this share of the last run
 
@@ -54,6 +54,8 @@ def to_records(events: list[Event], uid_domain: str) -> dict[str, dict]:
             "title": ev.title,
             "description": ev.description(),
         }
+        if ev.location:
+            records[uid]["location"] = ev.location
     return records
 
 
@@ -81,8 +83,9 @@ def merge(state: dict, parsed: dict[str, dict], now: datetime, force: bool = Fal
         if prev is None:
             out[uid] = {**rec, "first_seen": stamp, "last_modified": stamp, "sequence": 0}
             result.added.append(uid)
-        elif any(prev[k] != rec[k] for k in CONTENT_KEYS):
-            out[uid] = {**prev, **rec, "last_modified": stamp, "sequence": prev["sequence"] + 1}
+        elif any(prev.get(k) != rec.get(k) for k in CONTENT_KEYS):
+            out[uid] = {k: v for k, v in prev.items() if k not in CONTENT_KEYS}
+            out[uid].update(rec, last_modified=stamp, sequence=prev["sequence"] + 1)
             result.updated.append(uid)
         else:
             out[uid] = prev

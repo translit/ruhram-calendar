@@ -49,10 +49,24 @@ name it → Import. Outlook refreshes subscribed calendars on its own schedule, 
 Nothing is committed when nothing changed.
 
 **Safeguards.** The run fails (and GitHub emails you) without touching the published file if:
-the page can't be fetched; zero events are parsed; a line under a date heading looks like a time but can't
-be parsed, or a heading's weekday doesn't fit the date; or the number of future events drops below half of
-the previous run (when that run had at least 4). If the parish really did remove most of the schedule,
-run the workflow manually with **force** ticked.
+the page can't be fetched; zero events are parsed; a line under a date heading starts with a number but
+isn't a valid service line; or the number of future events drops below half of the previous run (when that
+run had at least 4). If the parish really did remove most of the schedule, run the workflow manually with
+**force** ticked.
+
+**Typos on the page** (all seen in archived copies) are handled without failing; each shows as a warning
+annotation on the Actions run:
+
+- a heading whose date and weekday disagree ("29 апреля. Суббота", "17 апреля. Воскресенье о слепом") is
+  moved to the matching weekday within 3 days, or to the same day a month off, provided it still fits
+  between its neighbours; the event description then says the date was corrected. If no single date fits,
+  the run fails;
+- a day heading pasted twice is merged; stray characters before a time (".17:30") are ignored;
+- lines pasted from the French page ("18 avril. Samedi radieux.") are skipped;
+- a note that mentions a time ("… до 18:00") is kept as a note.
+
+A service held elsewhere ("… (Eglise Saint Pierre le Vieux, адрес: 6 Pl. Saint-Pierre-le-Vieux, …)")
+gets that address as its location.
 
 The workflow also commits a `.keepalive` timestamp on the 1st of each month, so GitHub doesn't disable the
 schedule for inactivity.
@@ -65,7 +79,7 @@ Locally:
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q                 # tests against tests/fixtures/calendar-2026-11-30.html
+.venv/bin/python -m pytest -q                 # tests against saved pages in tests/fixtures/
 .venv/bin/python -m scraper                   # fetch live page, update state/ and docs/ruhram.ics
 .venv/bin/python -m scraper --html page.html  # parse a saved page instead
 .venv/bin/python -m scraper.validate docs/ruhram.ics

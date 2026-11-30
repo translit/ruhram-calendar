@@ -65,6 +65,17 @@ def _utc(iso: str) -> str:
     return datetime.fromisoformat(iso).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+def _location_lines(other: str | None) -> list[str]:
+    if other:  # service held elsewhere: plain address text, which Apple/Outlook geocode themselves
+        return [f"LOCATION:{escape(other)}"]
+    return [
+        f"LOCATION:{escape(LOCATION)}",
+        f"GEO:{LAT};{LON}",
+        f'X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="{ADDRESS}";'
+        f'X-APPLE-RADIUS=70;X-TITLE="{APPLE_TITLE}":geo:{LAT},{LON}',
+    ]
+
+
 def render(events: list[dict], source_url: str) -> str:
     lines = [
         "BEGIN:VCALENDAR",
@@ -91,10 +102,7 @@ def render(events: list[dict], source_url: str) -> str:
             f"DTEND;TZID={TZID}:{_local(ev['end'])}",
             f"SUMMARY:{escape(ev['title'])}",
             f"DESCRIPTION:{escape(ev['description'])}",
-            f"LOCATION:{escape(LOCATION)}",
-            f"GEO:{LAT};{LON}",
-            f'X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="{ADDRESS}";'
-            f'X-APPLE-RADIUS=70;X-TITLE="{APPLE_TITLE}":geo:{LAT},{LON}',
+            *_location_lines(ev.get("location")),
             f"URL:{source_url}",
             "STATUS:CONFIRMED",
             "TRANSP:OPAQUE",

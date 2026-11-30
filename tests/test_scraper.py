@@ -133,8 +133,18 @@ def test_year_rollover_without_explicit_year():
     assert e.start == datetime(2027, 1, 2, 17, 0)
 
 
-def test_weekday_mismatch_fails():
+def test_weekday_typo_corrected_to_nearby_day():
+    # 2 Jan 2027 is a Saturday; the Friday next to it is 1 Jan
     html = wrap("<p><strong>2 января. Пятница.</strong><br/>17:00 - Всенощное бдение.</p>")
+    (e,) = parse_html(html, date(2026, 12, 20))
+    assert e.start == datetime(2027, 1, 1, 17, 0)
+    assert "Дата на сайте указана как 2 января; исправлено по дню недели." in e.description()
+
+
+def test_weekday_typo_that_cannot_be_placed_fails():
+    # the only Friday nearby (1 Jan) is already the previous heading
+    html = wrap("<p><strong>1 января. Пятница.</strong><br/>17:00 - Молебен.</p>"
+                "<p><strong>2 января. Пятница.</strong><br/>17:00 - Всенощное бдение.</p>")
     with pytest.raises(ParseError, match="bad date heading"):
         parse_html(html, date(2026, 12, 20))
 
@@ -315,10 +325,10 @@ def test_jul_archive(jul):
 
 
 def test_jul_misspelt_sunday_still_checked():
-    # "Воскресение" (sic) must be read as Sunday, so a wrong date fails
+    # "Воскресение" (sic) must be read as Sunday: 13 July 2026 is a Monday, so it moves to the 12th
     html = wrap("<p><strong>13 июля. Воскресение.</strong><br/>17:00 - Молебен.</p>")
-    with pytest.raises(ParseError, match="bad date heading"):
-        parse_html(html, date(2026, 7, 16))
+    (e,) = parse_html(html, date(2026, 7, 16))
+    assert e.start == datetime(2026, 7, 12, 17, 0)
 
 
 def test_jul_morning_moleben_and_liturgy_with_extra(jul):
@@ -352,3 +362,108 @@ def test_2024_liturgy_on_untimed_continuation_line(mar24):
     e = by_start(mar24, "2024-03-29T17:00")
     assert e.title == "Литургия Преждеосвященных Даров на французском языке"
     assert e.end == datetime(2024, 3, 29, 19, 30)
+
+
+# ------------------------------------------------------------ more archived copies
+
+def archived(stamp: str) -> list:
+    f = Path(__file__).parent / "fixtures" / f"calendar-{stamp}.html"
+    return parse_html(f.read_bytes(), date(int(stamp[:4]), int(stamp[4:6]), int(stamp[6:8])))
+
+
+def titles_on(events, day: date):
+    return [(e.start.strftime("%H:%M"), e.end.strftime("%d %H:%M"), e.title) for e in events if e.start.date() == day]
+
+
+def test_holy_week_2026():
+    ev = archived("20260417001727")  # also contains a stray French line "18 avril. Samedi radieux."
+    assert len(ev) == 35
+    assert titles_on(ev, date(2026, 4, 9)) == [
+        ("08:00", "09 10:45", "Литургия"),
+        ("17:00", "09 19:30", "Утреня Великой Пятницы с чтением 12-ти Страстных Евангелий"),
+    ]
+    assert titles_on(ev, date(2026, 4, 10))[1][:2] == ("15:00", "10 18:30")  # Плащаница: 3.5 h
+    assert titles_on(ev, date(2026, 4, 11)) == [
+        ("08:00", "11 10:45", "Литургия"),                       # "Вечерня. Литургия." on its own line
+        ("20:00", "11 22:00", "Чтение Деяний святых апостолов"),  # confession 20:00 + Acts 21:00
+        ("23:15", "12 00:15", "Пасхальная полуношница"),
+    ]
+    assert titles_on(ev, date(2026, 4, 12)) == [
+        ("00:00", "12 02:30", "Пасхальная утреня. Часы Пасхи"),  # night liturgy is an italic note
+        ("09:40", "12 12:00", "Пасхальная (2-я) литургия"),
+        ("17:00", "12 18:30", "Пасхальная Великая вечерня"),
+    ]
+    # Bright Week: confession, Paschal matins, hours and liturgy are one event
+    assert titles_on(ev, date(2026, 4, 15)) == [("08:00", "15 11:30", "Литургия. Крестный ход")]
+
+
+def test_holy_week_2023_easter_night_on_one_line():
+    ev = archived("20230401015706")
+    assert titles_on(ev, date(2023, 4, 16))[0] == (
+        "00:00", "16 02:30", "Пасхальная утреня. Часы Пасхи. Ночная пасхальная (1-я) литургия")
+
+
+def test_christmas_2022_vigil_and_night_liturgy_are_separate():
+    ev = archived("20220118050025")
+    assert titles_on(ev, date(2022, 1, 6)) == [
+        ("07:45", "06 10:30", "Литургия св. Василия Великого"),  # "св." does not end the sentence
+        ("20:00", "06 23:00", "Всенощное бдение Рождества Христова. 3-й и 6-й часы"),
+    ]
+    assert titles_on(ev, date(2022, 1, 7))[0] == ("00:00", "07 02:30", "Ночная Литургия Рождества Христова")
+
+
+def test_2022_heading_pasted_twice_keeps_complete_copy():
+    ev = archived("20220118050025")
+    assert [t for _, _, t in titles_on(ev, date(2022, 1, 29))] == [
+        "Литургия на румынском языке", "Воскресное всенощное бдение"]
+
+
+def test_2022_note_with_time_is_kept():
+    ev = archived("20220118050025")
+    e = next(e for e in ev if e.start.date() == date(2022, 1, 19))
+    assert "раздачи Крещенской воды до 18:00" in e.description()
+
+
+def test_2022_stray_leading_dot():
+    ev = archived("20221205220533")  # ".17:30 - Молебен ..."
+    assert titles_on(ev, date(2022, 12, 7))[-1][0] == "17:30"
+
+
+def test_2025_wrong_day_number_corrected():
+    ev = archived("20250521085930")  # "29 апреля. Суббота Светлой седмицы" -> 26 April
+    assert ev[0].start.date() == date(2025, 4, 26)
+    assert "указана как 29 апреля" in ev[0].description()
+
+
+def test_2025_wrong_day_and_repeated_block():
+    ev = archived("20250806025503")  # "1 сентября. Воскресение" -> 31 Aug; 1-3 Aug pasted twice
+    assert ev[-1].start.date() == date(2025, 8, 31)
+    aug2 = [e for e in ev if e.start.date() == date(2025, 8, 2)]
+    assert len(aug2) == len({e.start for e in aug2})
+
+
+def test_2026_wrong_month_corrected():
+    ev = archived("20260518065142")  # "17 апреля. Воскресенье о слепом." -> 17 May
+    e = by_start(ev, "2026-05-17T09:15")
+    assert "указана как 17 апреля" in e.description()
+    assert not [x for x in ev if x.start.date() == date(2026, 4, 17)]
+
+
+def test_christmas_and_theophany_2026():
+    ev = archived("20260118112602")
+    assert [t for _, _, t in titles_on(ev, date(2026, 1, 7))] == [
+        "Ночная Литургия Рождества Христова. Святки", "Утренняя литургия", "Великая вечерня Рождества Христова"]
+    assert titles_on(ev, date(2026, 1, 19))[0][2].startswith("Литургия св. Василия Великого. Великое освящение воды")
+
+
+def test_service_at_another_church_gets_its_address():
+    ev = archived("20251113182440")
+    e = by_start(ev, "2025-11-14T18:30")
+    assert e.location == "Eglise Saint Pierre le Vieux, 6 Pl. Saint-Pierre-le-Vieux, 67000 Strasbourg"
+    stamp = "2025-11-13T00:00:00+00:00"
+    recs = [{**r, "first_seen": stamp, "last_modified": stamp, "sequence": 0}
+            for r in st.to_records([e], DOMAIN).values()]
+    (ve,) = icalendar.Calendar.from_ical(ics.render(recs, "https://www.ruhram.eu/ru/calendar/")).walk("VEVENT")
+    assert str(ve["LOCATION"]).startswith("Eglise Saint Pierre le Vieux")
+    assert "GEO" not in ve and "X-APPLE-STRUCTURED-LOCATION" not in ve
+    assert by_start(ev, "2025-11-14T10:00").location is None
