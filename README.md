@@ -1,0 +1,75 @@
+# ruhram-calendar
+
+Calendar feed for the service schedule of the Russian Orthodox parish of All Saints in Strasbourg
+(Храм Всех Святых, 106 Rue du Général Conrad). The parish publishes the schedule only as a web page,
+<https://www.ruhram.eu/ru/calendar/>. This repo scrapes that page every 3 hours and publishes an `.ics` file.
+
+**Subscribe URL**
+
+- `https://translit.github.io/ruhram-calendar/ruhram.ics`
+- `webcal://translit.github.io/ruhram-calendar/ruhram.ics`
+
+## Subscribing
+
+**iPhone / iPad:** Settings → Apps → Calendar → Calendar Accounts → Add Account → Other →
+Add Subscribed Calendar. (On older iOS: Settings → Calendar → Accounts → Add Subscribed Calendar.)
+Paste the `https://` URL, tap Next, then Save. Under that account you can set **Fetch** to hourly.
+Or just open the `webcal://` link on the phone.
+
+**Mac:** Calendar → File → New Calendar Subscription → paste the URL → set Auto-refresh to “Every hour”.
+To have the subscription sync to all your devices, choose **Location: iCloud**.
+
+**Outlook (web / new Outlook):** Calendar → Add calendar → Subscribe from web → paste the `https://` URL →
+name it → Import. Outlook refreshes subscribed calendars on its own schedule, which can take several hours.
+
+## What is in the feed
+
+- One event per service. A liturgy day is one event that starts at confession; the description lists
+  the confession, the 3rd and 6th Hours and the Liturgy times.
+- Titles and descriptions are copied in Russian from the page. Only the trailing full stop is removed from titles.
+- The page gives start times only. End times are estimates: evening service 90 min, vigil 120 min,
+  moleben/panikhida 60 min, liturgy day until about 11:30 (9:00 liturgy) or 12:00 (10:00 liturgy).
+  Every description says so and links to the page.
+- Location includes Apple Maps coordinates, so Apple Calendar shows a map and "Time to Leave".
+
+## How updates work
+
+`state/events.json` remembers every event seen. On each run:
+
+- new services are added;
+- changed services are updated in place (the UID is the start date and time, e.g.
+  `ruhram-20261204T0815@translit.github.io`);
+- future services that disappear from the page are removed (treated as cancelled);
+  a changed start time therefore shows up as remove + add;
+- past services stay in the calendar.
+
+Nothing is committed when nothing changed.
+
+**Safeguards.** The run fails (and GitHub emails you) without touching the published file if:
+the page can't be fetched; zero events are parsed; a line under a date heading looks like a time but can't
+be parsed, or a heading's weekday doesn't fit the date; or the number of future events drops below half of
+the previous run (when that run had at least 4). If the parish really did remove most of the schedule,
+run the workflow manually with **force** ticked.
+
+The workflow also commits a `.keepalive` timestamp on the 1st of each month, so GitHub doesn't disable the
+schedule for inactivity.
+
+## Running it manually
+
+On GitHub: **Actions → Update calendar → Run workflow** (tick *force* only to override the drop safeguard).
+
+Locally:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q                 # tests against tests/fixtures/calendar-2026-11-30.html
+.venv/bin/python -m scraper                   # fetch live page, update state/ and docs/ruhram.ics
+.venv/bin/python -m scraper --html page.html  # parse a saved page instead
+.venv/bin/python -m scraper.validate docs/ruhram.ics
+```
+
+## When the page format changes
+
+If a run fails with `PARSE FAILED`, the log lists each problem line. Save the page
+(`curl -o tests/fixtures/new.html https://www.ruhram.eu/ru/calendar/`), add a test for the new pattern in
+`tests/test_scraper.py`, and adjust `scraper/parse.py`.
