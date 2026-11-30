@@ -5,9 +5,10 @@ from datetime import datetime, timezone
 
 CAL_NAME = "Храм Всех Святых, Страсбург"
 CAL_DESC = "Расписание богослужений с https://www.ruhram.eu/ru/calendar/ (обновляется автоматически)"
-LOCATION = "Храм Всех Святых (Eglise de Tous les Saints), 106 Rue du Général Conrad, 67000 Strasbourg, France"
 ADDRESS = "106 Rue du Général Conrad, 67000 Strasbourg, France"
-APPLE_TITLE = "Eglise de Tous les Saints"
+APPLE_TITLE = "Eglise de Tous les Saints"   # the Apple Maps place name
+# Apple Calendar shows a map only when LOCATION is "<X-TITLE>\n<address>", as in its own exports.
+LOCATION = f"{APPLE_TITLE}\n{ADDRESS}"
 LAT, LON = "48.590348", "7.786775"
 TZID = "Europe/Paris"
 

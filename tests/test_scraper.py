@@ -60,8 +60,19 @@ def test_liturgy_day_is_one_event(events):
     assert "8:15 – Начало исповеди." in d
     assert "8:40 – 3-й и 6-й часы." in d
     assert "9:00 – Литургия." in d
-    assert "Введение во храм" in d
-    assert "приблизительно" in d and "https://www.ruhram.eu/ru/calendar/" in d
+    assert d.startswith("Введение во храм Пресвятой Владычицы нашей Богородицы и Приснодевы Марии.\n\n8:15")
+    assert d.endswith("\n\nВремя окончания приблизительное.")
+    assert "декабря" not in d and "Пятница" not in d and "http" not in d
+
+
+def test_plain_day_description_has_no_date(events):
+    assert by_start(events, "2026-12-02T17:00").description() == "Время окончания приблизительное."
+
+
+def test_feast_keeps_sunday_name_and_drops_weekday(events):
+    assert by_start(events, "2026-12-27T09:15").feast == "Воскресенье святых праотец."
+    assert by_start(events, "2026-11-28T17:00").feast == "Начало Рождественского поста."
+    assert by_start(events, "2026-12-31T21:00").feast == ""
 
 
 def test_sunday_liturgy_ends_at_noon(events):
@@ -222,8 +233,10 @@ def test_ics_structure(full_ics):
     ev = next(e for e in cal.walk("VEVENT") if str(e["UID"]) == f"ruhram-20261231T2100@{DOMAIN}")
     assert ev.decoded("DTSTART") == datetime(2026, 12, 31, 21, 0, tzinfo=PARIS)
     assert ev.decoded("DTEND") == datetime(2027, 1, 1, 2, 30, tzinfo=PARIS)
-    assert "106 Rue du Général Conrad" in str(ev["LOCATION"])
-    assert "X-APPLE-STRUCTURED-LOCATION" in ev
+    assert str(ev["LOCATION"]) == "Eglise de Tous les Saints\n106 Rue du Général Conrad, 67000 Strasbourg, France"
+    apple = ev["X-APPLE-STRUCTURED-LOCATION"]
+    assert apple.params["X-TITLE"] == str(ev["LOCATION"]).split("\n")[0]
+    assert str(ev["URL"]) == "https://www.ruhram.eu/ru/calendar/"
     summer = icalendar.Calendar.from_ical(text).walk("VTIMEZONE")[0]
     assert {c.name for c in summer.subcomponents} == {"DAYLIGHT", "STANDARD"}
 

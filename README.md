@@ -29,8 +29,11 @@ name it → Import. Outlook refreshes subscribed calendars on its own schedule, 
 - Titles and descriptions are copied in Russian from the page. Only the trailing full stop is removed from titles.
 - The page gives start times only. End times are estimates: evening service 90 min, vigil 120 min,
   moleben/panikhida 60 min, liturgy day until about 11:30 (9:00 liturgy) or 12:00 (10:00 liturgy).
-  Every description says so and links to the page.
-- Location includes Apple Maps coordinates, so Apple Calendar shows a map and "Time to Leave".
+  Every description says so.
+- Descriptions hold the feast from the day heading, the liturgy sub-times and any notes; the date and the
+  source link are not repeated there (they are in the event's start time and URL field).
+- Location is the Apple Maps place "Eglise de Tous les Saints" with its address and coordinates, so Apple
+  Calendar shows a map and "Time to Leave".
 
 ## How updates work
 

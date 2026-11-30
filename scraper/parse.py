@@ -76,25 +76,21 @@ class Event:
     parts: list[tuple[datetime | None, str]] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     is_liturgy_group: bool = False
+    feast: str = ""          # heading text minus date and weekday, e.g. "Введение во храм ..."
 
     @property
     def uid_stem(self) -> str:
         return "ruhram-" + self.start.strftime("%Y%m%dT%H%M")
 
     def description(self) -> str:
-        out = [self.heading]
-        if self.parts:
-            out.append("")
-            out += [txt if dt is None else f"{_hm(dt)} – {txt}" for dt, txt in self.parts]
-        if self.notes:
-            out.append("")
-            out += self.notes
-        out += [
-            "",
-            "Время окончания указано приблизительно (на сайте указано только время начала).",
-            f"Источник: {SOURCE_URL}",
+        # Date and source URL are left out: the event already carries DTSTART and URL.
+        blocks = [
+            [self.feast] if self.feast else [],
+            [txt if dt is None else f"{_hm(dt)} – {txt}" for dt, txt in self.parts],
+            self.notes,
+            ["Время окончания приблизительное."],
         ]
-        return "\n".join(out)
+        return "\n\n".join("\n".join(b) for b in blocks if b)
 
 
 def _hm(dt: datetime) -> str:
@@ -183,6 +179,9 @@ def _parse_heading(m: re.Match, ref: date) -> tuple[date, date, str]:
     weekday = WEEKDAYS.get(first_word)
     if d2:
         d2, m2 = int(d2), MONTHS[m2.lower()]
+    feast = rest.strip()
+    if weekday is not None:
+        feast = re.sub(r"^\w+\s*[.,]\s*", "", feast)  # "Пятница. Введение во храм..." -> "Введение во храм..."
     if year:
         y = int(year)
         if d2:  # year written after the second date
@@ -198,7 +197,7 @@ def _parse_heading(m: re.Match, ref: date) -> tuple[date, date, str]:
             end = date(start.year if (m2, d2) >= (m1, d1) else start.year + 1, m2, d2)
         else:
             end = start
-    return start, end, rest
+    return start, end, feast
 
 
 # ---------------------------------------------------------------- events
@@ -231,6 +230,7 @@ class _Day:
     start: date
     end: date
     heading: str
+    feast: str
     events: list[Event] = field(default_factory=list)
     day_notes: list[str] = field(default_factory=list)
     last_dt: datetime | None = None
@@ -273,7 +273,8 @@ def _add_service(day: _Day, hh: int, mm: int, text: str, problems: list[str], ra
     if is_liturgy_part(text):
         grp = day.open_group
         if grp is None or any(dt and LITURGY_RE.search(t) for dt, t in grp.parts):
-            grp = Event(start=dt, end=dt, title="", heading=day.heading, is_liturgy_group=True)
+            grp = Event(start=dt, end=dt, title="", heading=day.heading,
+                        feast=day.feast, is_liturgy_group=True)
             day.events.append(grp)
             day.open_group = grp
         grp.parts.append((dt, text))
@@ -281,7 +282,8 @@ def _add_service(day: _Day, hh: int, mm: int, text: str, problems: list[str], ra
 
     day.open_group = None
     title = _clean_title(text)
-    day.events.append(Event(start=dt, end=_estimated_end(dt, title), title=title, heading=day.heading))
+    day.events.append(Event(start=dt, end=_estimated_end(dt, title), title=title,
+                                heading=day.heading, feast=day.feast))
 
 
 def parse_lines(lines: list[Line], ref: date) -> list[Event]:
@@ -292,12 +294,12 @@ def parse_lines(lines: list[Line], ref: date) -> list[Event]:
         hm = HEADING_RE.match(text)
         if hm:
             try:
-                start, end, _ = _parse_heading(hm, ref)
+                start, end, feast = _parse_heading(hm, ref)
             except ValueError as e:
                 problems.append(f"bad date heading {text!r}: {e}")
                 days.append(None)  # swallow lines until the next good heading
                 continue
-            days.append(_Day(start, end, text))
+            days.append(_Day(start, end, text, feast))
             continue
         if not days:
             continue  # preamble before the first heading
