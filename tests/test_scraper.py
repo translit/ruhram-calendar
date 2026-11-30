@@ -313,3 +313,29 @@ def test_jul_morning_moleben_and_liturgy_with_extra(jul):
     e = by_start(jul, "2026-07-12T09:15")
     assert e.title == "Литургия. Концерт в честь праздника святых апостолов Петра и Павла"
     assert e.end == datetime(2026, 7, 12, 12, 0)
+
+
+MAR24 = Path(__file__).parent / "fixtures" / "calendar-20240228232651.html"
+
+
+@pytest.fixture(scope="module")
+def mar24():
+    return parse_html(MAR24.read_bytes(), date(2024, 2, 28))
+
+
+def test_2024_archive(mar24):
+    assert len(mar24) == 51
+    assert mar24[0].start == datetime(2024, 2, 27, 10, 0)
+    assert (mar24[-1].start, mar24[-1].title) == (datetime(2024, 3, 31, 9, 15), "Литургия")
+    assert by_start(mar24, "2024-02-29T10:00").title == "Молебен святой Матроне Московской"  # leap day
+
+
+def test_2024_preamble_dates_ignored(mar24):
+    # "18 марта - начало Великого поста." sits above the first heading
+    assert not [e for e in mar24 if e.start < datetime(2024, 2, 27)]
+
+
+def test_2024_liturgy_on_untimed_continuation_line(mar24):
+    e = by_start(mar24, "2024-03-29T17:00")
+    assert e.title == "Литургия Преждеосвященных Даров на французском языке"
+    assert e.end == datetime(2024, 3, 29, 19, 30)

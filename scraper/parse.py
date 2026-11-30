@@ -245,7 +245,8 @@ def _finish_group(ev: Event) -> None:
         ev.end = _liturgy_end(lit[-1][0])
     else:
         # one-line form: "08:30 - Начало исповеди. Чтение часов. ... Литургия Преждеосвященных Даров."
-        sentences = [x for _, txt in timed for x in re.split(r"(?<=\.)\s+", txt)]
+        # (the liturgy may also sit on its own untimed line right after the timed one)
+        sentences = [x for _, txt in ev.parts for x in re.split(r"(?<=\.)\s+", txt)]
         lit_sentences = [x for x in sentences if LITURGY_RE.search(x)]
         if lit_sentences:
             ev.title = _clean_title(lit_sentences[0])
