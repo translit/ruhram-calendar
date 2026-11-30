@@ -245,3 +245,71 @@ def test_cli_end_to_end(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["scraper", "--html", str(bad), "--state", str(state_file), "--out", str(out)])
     assert main() == 1
     assert out.read_bytes() == first
+
+
+# ------------------------------------------------------------ archived copies (web.archive.org)
+
+FEB = Path(__file__).parent / "fixtures" / "calendar-20260207020506.html"
+JUL = Path(__file__).parent / "fixtures" / "calendar-20260716172025.html"
+
+
+@pytest.fixture(scope="module")
+def feb():
+    return parse_html(FEB.read_bytes(), date(2026, 2, 7))
+
+
+@pytest.fixture(scope="module")
+def jul():
+    return parse_html(JUL.read_bytes(), date(2026, 7, 16))
+
+
+def test_feb_archive(feb):
+    assert len(feb) == 42
+    assert (feb[0].start, feb[0].title) == (datetime(2026, 2, 1, 9, 15), "Литургия")
+    assert (feb[-1].start, feb[-1].title) == (datetime(2026, 3, 1, 9, 15), "Литургия")
+
+
+def test_feb_heading_without_weekday_name(feb):
+    # "14 февраля. Вселенская родительская суббота." + italic note before the services
+    day = [e for e in feb if e.start.date() == date(2026, 2, 14)]
+    assert [e.title for e in day] == ["Панихида", "Воскресное всенощное бдение"]
+    assert "Память совершаем всех от века усопших" in day[0].description()
+
+
+def test_feb_one_line_presanctified_liturgy(feb):
+    e = by_start(feb, "2026-02-25T08:30")
+    assert e.title == "Литургия Преждеосвященных Даров"
+    assert e.end == datetime(2026, 2, 25, 11, 0)
+    assert "08:30" not in e.description() and "8:30 – Начало исповеди. Чтение часов." in e.description()
+    evening = by_start(feb, "2026-02-27T17:00")
+    assert evening.title == "Литургия Преждеосвященных Даров"
+
+
+def test_feb_great_compline_90_min(feb):
+    assert by_start(feb, "2026-02-23T18:00").end == datetime(2026, 2, 23, 19, 30)
+
+
+def test_feb_untimed_heading_continuation(feb):
+    e = by_start(feb, "2026-02-22T09:15")
+    assert "Заговенье на Великий пост." in e.description()
+
+
+def test_jul_archive(jul):
+    assert len(jul) == 38
+    assert (jul[0].start, jul[0].title) == (datetime(2026, 7, 3, 10, 0), "Молебен святому Севастиану Карагандинскому")
+    assert jul[-1].start == datetime(2026, 8, 2, 9, 15)
+    assert jul[-1].title == "Литургия. Малое освящение воды"
+
+
+def test_jul_misspelt_sunday_still_checked():
+    # "Воскресение" (sic) must be read as Sunday, so a wrong date fails
+    html = wrap("<p><strong>13 июля. Воскресение.</strong><br/>17:00 - Молебен.</p>")
+    with pytest.raises(ParseError, match="bad date heading"):
+        parse_html(html, date(2026, 7, 16))
+
+
+def test_jul_morning_moleben_and_liturgy_with_extra(jul):
+    assert by_start(jul, "2026-07-08T10:00").end == datetime(2026, 7, 8, 11, 0)
+    e = by_start(jul, "2026-07-12T09:15")
+    assert e.title == "Литургия. Концерт в честь праздника святых апостолов Петра и Павла"
+    assert e.end == datetime(2026, 7, 12, 12, 0)

@@ -21,6 +21,7 @@ MONTHS = {
 WEEKDAYS = {
     "понедельник": 0, "вторник": 1, "среда": 2, "четверг": 3,
     "пятница": 4, "суббота": 5, "воскресенье": 6,
+    "воскресение": 6,  # common misspelling on the page
 }
 _MONTH = "|".join(MONTHS)
 
@@ -206,7 +207,7 @@ def _estimated_end(start: datetime, title: str) -> datetime:
     t = title.lower()
     if "бдени" in t:
         minutes = 120
-    elif re.search(r"вечерн|утрен", t):
+    elif re.search(r"вечерн|утрен|повечери", t):
         minutes = 90
     else:  # молебен, панихида, акафист, unknown
         minutes = 60
@@ -243,6 +244,13 @@ def _finish_group(ev: Event) -> None:
         ev.title = _clean_title(lit[-1][1])
         ev.end = _liturgy_end(lit[-1][0])
     else:
+        # one-line form: "08:30 - Начало исповеди. Чтение часов. ... Литургия Преждеосвященных Даров."
+        sentences = [x for _, txt in timed for x in re.split(r"(?<=\.)\s+", txt)]
+        lit_sentences = [x for x in sentences if LITURGY_RE.search(x)]
+        if lit_sentences:
+            ev.title = _clean_title(lit_sentences[0])
+            ev.end = ev.start + timedelta(minutes=150)
+            return
         ev.title = _clean_title(timed[0][1])
         ev.end = _estimated_end(ev.start, ev.title)
         if ev.end <= ev.start:
