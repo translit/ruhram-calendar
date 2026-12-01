@@ -96,7 +96,7 @@ def test_two_evening_services_same_day(events):
 def test_end_time_estimates(events):
     assert by_start(events, "2026-11-28T17:00").end.hour == 19            # vigil 120 min
     assert by_start(events, "2026-12-03T17:00").end.minute == 30           # evening 90 min
-    assert by_start(events, "2026-12-02T17:00").end == datetime(2026, 12, 2, 18, 0)  # panikhida 60
+    assert by_start(events, "2026-12-02T17:00").end == datetime(2026, 12, 2, 17, 45)  # panikhida 45
     assert by_start(events, "2026-12-08T17:00").end == datetime(2026, 12, 8, 17, 30)  # moleben 30
 
 
@@ -167,7 +167,7 @@ def test_estimated_durations():
                 "12:00 - Панихида.<br/>17:00 - Вечерня и молебен.</p>")
     evs = parse_html(html, date(2026, 11, 30))
     assert [(e.title.split()[0], (e.end - e.start).seconds // 60) for e in evs] == [
-        ("Молебен", 30), ("Панихида", 60), ("Вечерня", 90)]
+        ("Молебен", 30), ("Панихида", 45), ("Вечерня", 90)]
 
 
 def test_italic_note_with_time_is_allowed():
