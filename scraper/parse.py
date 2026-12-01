@@ -306,13 +306,15 @@ def _resolve_weekday_typos(heads: list[_Heading | None], texts: list[str], probl
 
 # ---------------------------------------------------------------- events
 
-# First match wins; anything else (молебен, панихида, акафист, unknown) is 60 minutes.
+# First match wins; anything else (панихида, акафист, unknown) is 60 minutes.
+# Молебен comes last so "Вечерня и молебен" keeps the longer estimate.
 DURATIONS = [
     (re.compile(r"плащаниц", re.I), 210),           # Великая Пятница: вечерня с выносом / погребение Плащаницы
     (re.compile(r"страстных\s+евангели", re.I), 150),  # утреня с 12 Страстными Евангелиями
     (re.compile(r"царские\s+часы", re.I), 120),
     (re.compile(r"бдени", re.I), 120),
     (re.compile(r"вечерн|утрен|повечери", re.I), 90),
+    (re.compile(r"молеб", re.I), 30),
 ]
 
 

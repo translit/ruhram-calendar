@@ -97,7 +97,7 @@ def test_end_time_estimates(events):
     assert by_start(events, "2026-11-28T17:00").end.hour == 19            # vigil 120 min
     assert by_start(events, "2026-12-03T17:00").end.minute == 30           # evening 90 min
     assert by_start(events, "2026-12-02T17:00").end == datetime(2026, 12, 2, 18, 0)  # panikhida 60
-    assert by_start(events, "2026-12-08T17:00").end == datetime(2026, 12, 8, 18, 0)  # moleben 60
+    assert by_start(events, "2026-12-08T17:00").end == datetime(2026, 12, 8, 17, 30)  # moleben 30
 
 
 def test_evening_service_mentioning_liturgy_is_not_a_liturgy(events):
@@ -160,6 +160,14 @@ def test_lenient_time_formats():
     html = wrap("<p><strong>1 декабря. Вторник.</strong><br/>17.00 – Панихида.<br/>18h00 Молебен.</p>")
     evs = parse_html(html, date(2026, 11, 30))
     assert [(e.start.hour, e.title) for e in evs] == [(17, "Панихида"), (18, "Молебен")]
+
+
+def test_estimated_durations():
+    html = wrap("<p><strong>1 декабря. Вторник.</strong><br/>10:00 - Молебен святому Николаю.<br/>"
+                "12:00 - Панихида.<br/>17:00 - Вечерня и молебен.</p>")
+    evs = parse_html(html, date(2026, 11, 30))
+    assert [(e.title.split()[0], (e.end - e.start).seconds // 60) for e in evs] == [
+        ("Молебен", 30), ("Панихида", 60), ("Вечерня", 90)]
 
 
 def test_italic_note_with_time_is_allowed():
@@ -332,7 +340,7 @@ def test_jul_misspelt_sunday_still_checked():
 
 
 def test_jul_morning_moleben_and_liturgy_with_extra(jul):
-    assert by_start(jul, "2026-07-08T10:00").end == datetime(2026, 7, 8, 11, 0)
+    assert by_start(jul, "2026-07-08T10:00").end == datetime(2026, 7, 8, 10, 30)
     e = by_start(jul, "2026-07-12T09:15")
     assert e.title == "Литургия. Концерт в честь праздника святых апостолов Петра и Павла"
     assert e.end == datetime(2026, 7, 12, 12, 0)
