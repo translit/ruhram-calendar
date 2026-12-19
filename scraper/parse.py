@@ -484,7 +484,27 @@ def parse_lines(lines: list[Line], ref: date) -> list[Event]:
             ev.location = _venue(ev)
             ev.notes = ([day.note] if day.note else []) + day.day_notes + ev.notes
         events.extend(day.events)
+    _move_eve_feasts(events, [d for d in days if d is not None])
     return _dedupe(events)
+
+
+# Services of the evening cycle: the liturgical day starts at vespers, so these belong to the next day.
+# Molebens, panikhidas and akathists are not part of the cycle and keep their own day.
+EVE_SERVICE_RE = re.compile(r"бдени|вечерн|утрен|повечери|полуношниц|накануне", re.IGNORECASE)
+EVE_FROM_HOUR = 16
+
+
+def _move_eve_feasts(events: list[Event], days: list[_Day]) -> None:
+    feast_on: dict[date, str] = {}
+    for day in days:
+        d = day.start
+        while d <= day.end:
+            feast_on.setdefault(d, day.feast)
+            d += timedelta(days=1)
+    for ev in events:
+        if ev.is_liturgy_group or ev.start.hour < EVE_FROM_HOUR or not EVE_SERVICE_RE.search(ev.title):
+            continue
+        ev.feast = feast_on.get(ev.start.date() + timedelta(days=1), "")
 
 
 VENUE_RE = re.compile(r"\(([^()]*?),?\s*адрес:\s*([^()]+?)\s*\)|адрес:\s*([^()]+)", re.IGNORECASE)

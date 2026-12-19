@@ -22,6 +22,9 @@ Read README.md first: it covers the feed contents, the update and merge logic, t
 - Descriptions hold the feast, the liturgy sub-times and the notes. Do not add the date or the source URL;
   they are already in DTSTART and URL. Do not add a note that end times are approximate: the owner removed it
   as obvious. An event with an empty description gets no DESCRIPTION property.
+- A liturgical day starts at vespers: evening-cycle services from 16:00 on take the next day's feast
+  (`_move_eve_feasts` in `parse.py`). The owner chose 16:00 (14:00 is unreliable), molebens and panikhidas
+  on their own day, and the feast shown as is, with no "Накануне:" prefix.
 - The feed has no VALARM. Alerts the owner sees come from the device's default alert settings.
   Adding VALARMs was offered and not decided.
 - UIDs are `ruhram-YYYYMMDDTHHMM@translit.github.io`. Changing that format re-creates every event on subscribers' devices.

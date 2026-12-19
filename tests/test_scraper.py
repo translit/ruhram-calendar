@@ -71,8 +71,31 @@ def test_plain_day_description_has_no_date(events):
 
 def test_feast_keeps_sunday_name_and_drops_weekday(events):
     assert by_start(events, "2026-12-27T09:15").feast == "Воскресенье святых праотец."
-    assert by_start(events, "2026-11-28T17:00").feast == "Начало Рождественского поста."
+    assert by_start(events, "2026-11-29T09:15").feast == "Апостола и евангелиста Матфея. Рождественский пост."
     assert by_start(events, "2026-12-31T21:00").feast == ""
+
+
+def test_evening_services_take_next_days_feast(events):
+    # the liturgical day starts at vespers
+    assert by_start(events, "2026-12-19T17:00").feast == "Свт. Амвросия, еп. Медиоланского. Прп. Нила Столобе́нского."
+    assert by_start(events, "2026-12-19T08:15").feast == "Святителя Николая, архиепископа Мир Ликийских и чудотворца."
+    assert by_start(events, "2026-12-18T17:00").feast == "Святителя Николая, архиепископа Мир Ликийских и чудотворца."
+    assert by_start(events, "2026-11-28T17:00").feast == "Апостола и евангелиста Матфея. Рождественский пост."
+    assert by_start(events, "2026-12-18T17:00").description().startswith("Святителя Николая")
+
+
+def test_moleben_and_panikhida_keep_own_days_feast():
+    body = ("<p>4 декабря. Пятница. Введение во храм.</p><p>17:00 - Молебен.</p><p>18:00 - Панихида.</p>"
+            "<p>5 декабря. Суббота. Свт. Амвросия.</p><p>10:00 - Литургия.</p>")
+    ev = parse_html(wrap(body), date(2026, 11, 30))
+    assert [e.feast for e in ev] == ["Введение во храм.", "Введение во храм.", "Свт. Амвросия."]
+
+
+def test_eve_service_before_16_keeps_own_day_and_last_vigil_gets_no_feast():
+    body = ("<p>4 декабря. Пятница. Введение во храм.</p><p>15:00 - Вечерня.</p>"
+            "<p>5 декабря. Суббота. Свт. Амвросия.</p><p>17:00 - Воскресное всенощное бдение.</p>")
+    ev = parse_html(wrap(body), date(2026, 11, 30))
+    assert [e.feast for e in ev] == ["Введение во храм.", ""]
 
 
 def test_sunday_liturgy_ends_at_noon(events):
@@ -391,6 +414,10 @@ def test_holy_week_2026():
         ("17:00", "09 19:30", "Утреня Великой Пятницы с чтением 12-ти Страстных Евангелий"),
     ]
     assert titles_on(ev, date(2026, 4, 10))[1][:2] == ("15:00", "10 18:30")  # Плащаница: 3.5 h
+    thursday_matins = next(e for e in ev if e.start == datetime(2026, 4, 9, 17, 0))
+    assert thursday_matins.feast.startswith("Великая Пятница")
+    midnight_office = next(e for e in ev if e.start == datetime(2026, 4, 11, 23, 15))
+    assert midnight_office.feast.startswith("Светлое Христово Воскресение")
     assert titles_on(ev, date(2026, 4, 11)) == [
         ("08:00", "11 10:45", "Литургия"),                       # "Вечерня. Литургия." on its own line
         ("20:00", "11 22:00", "Чтение Деяний святых апостолов"),  # confession 20:00 + Acts 21:00

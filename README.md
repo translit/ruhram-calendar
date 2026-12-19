@@ -32,6 +32,9 @@ name it → Import. Outlook refreshes subscribed calendars on its own schedule, 
   Descriptions do not say so; an event with nothing to describe has no DESCRIPTION.
 - Descriptions hold the feast from the day heading, the liturgy sub-times and any notes; the date and the
   source link are not repeated there (they are in the event's start time and URL field).
+- The liturgical day starts at vespers, so an evening service from 16:00 on (vigil, vespers, matins, compline,
+  midnight office, "вечернее богослужение накануне") shows the feast of the next day's heading, or none if that
+  day has no feast or is not on the page. Molebens, panikhidas and liturgy days keep their own day's feast.
 - Location is the Apple Maps place "Eglise de Tous les Saints" with its address and coordinates, so Apple
   Calendar shows a map and "Time to Leave".
 
