@@ -129,7 +129,6 @@ class Event:
             [self.feast] if self.feast else [],
             [txt if dt is None else f"{_hm(dt)} – {txt}" for dt, txt in self.parts],
             self.notes,
-            ["Время окончания приблизительное."],
         ]
         return "\n\n".join("\n".join(b) for b in blocks if b)
 

@@ -19,8 +19,9 @@ Read README.md first: it covers the feed contents, the update and merge logic, t
 - The repo is public on purpose. GitHub Pages is not available for private repos on the free plan (HTTP 422).
 - The owner uses Apple Calendar (Mac and iPhone). LOCATION must stay `"<X-TITLE>\n<address>"`, matching
   X-APPLE-STRUCTURED-LOCATION; otherwise Apple shows plain text instead of a map place.
-- Descriptions hold the feast, the liturgy sub-times, the notes and the end-time estimate line. Do not add
-  the date or the source URL; they are already in DTSTART and URL.
+- Descriptions hold the feast, the liturgy sub-times and the notes. Do not add the date or the source URL;
+  they are already in DTSTART and URL. Do not add a note that end times are approximate: the owner removed it
+  as obvious. An event with an empty description gets no DESCRIPTION property.
 - The feed has no VALARM. Alerts the owner sees come from the device's default alert settings.
   Adding VALARMs was offered and not decided.
 - UIDs are `ruhram-YYYYMMDDTHHMM@translit.github.io`. Changing that format re-creates every event on subscribers' devices.

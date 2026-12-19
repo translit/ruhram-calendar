@@ -61,12 +61,12 @@ def test_liturgy_day_is_one_event(events):
     assert "8:40 – 3-й и 6-й часы." in d
     assert "9:00 – Литургия." in d
     assert d.startswith("Введение во храм Пресвятой Владычицы нашей Богородицы и Приснодевы Марии.\n\n8:15")
-    assert d.endswith("\n\nВремя окончания приблизительное.")
+    assert d.endswith("\n9:00 – Литургия.")
     assert "декабря" not in d and "Пятница" not in d and "http" not in d
 
 
 def test_plain_day_description_has_no_date(events):
-    assert by_start(events, "2026-12-02T17:00").description() == "Время окончания приблизительное."
+    assert by_start(events, "2026-12-02T17:00").description() == ""
 
 
 def test_feast_keeps_sunday_name_and_drops_weekday(events):

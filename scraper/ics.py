@@ -101,7 +101,7 @@ def render(events: list[dict], source_url: str) -> str:
             f"DTSTART;TZID={TZID}:{_local(ev['start'])}",
             f"DTEND;TZID={TZID}:{_local(ev['end'])}",
             f"SUMMARY:{escape(ev['title'])}",
-            f"DESCRIPTION:{escape(ev['description'])}",
+            *([f"DESCRIPTION:{escape(ev['description'])}"] if ev["description"] else []),
             *_location_lines(ev.get("location")),
             f"URL:{source_url}",
             "STATUS:CONFIRMED",
