@@ -794,4 +794,525 @@ URL:https://www.ruhram.eu/ru/calendar/
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270106T0745@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270106T074500
+DTEND;TZID=Europe/Paris:20270106T103000
+SUMMARY:Литургия св. Василия Великого
+DESCRIPTION:На́вечерие Рождества Христова (Ро
+ ждественский сочельник).\n\n7:45 – Начало и
+ споведи.\n8:00 – Царские часы (1-й\, 3-й\, 6-й\, 9-
+ й час). Изобразительны. Великая Вечерня.\n
+ Литургия св. Василия Великого.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270106T2000@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270106T200000
+DTEND;TZID=Europe/Paris:20270106T223000
+SUMMARY:Всенощное бдение Рождества Христова
+ . 3-й и 6-й часы
+DESCRIPTION:На́вечерие Рождества Христова (Ро
+ ждественский сочельник).\n\n20:00 – Начало и
+ споведи.\n20:30 – Всенощное бдение Рождест
+ ва Христова. 3-й и 6-й часы.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270107T0000@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270107T000000
+DTEND;TZID=Europe/Paris:20270107T023000
+SUMMARY:Ночная Литургия Рождества Христова. 
+ Святки
+DESCRIPTION:Рождество Господа Бога и Спаса наш
+ его Иисуса Христа.\n\n00:00 – Ночная Литурги
+ я Рождества Христова. Святки.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270107T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270107T091500
+DTEND;TZID=Europe/Paris:20270107T120000
+SUMMARY:Утренняя литургия
+DESCRIPTION:Рождество Господа Бога и Спаса наш
+ его Иисуса Христа.\n\n9:15 – Начало исповед
+ и.\n9:40 – 3-й и 6-й часы.\n10:00 – Утренняя литу
+ ргия.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270107T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270107T170000
+DTEND;TZID=Europe/Paris:20270107T183000
+SUMMARY:Великая вечерня Рождества Христова
+DESCRIPTION:Собор Пресвятой Богородицы.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270109T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270109T170000
+DTEND;TZID=Europe/Paris:20270109T190000
+SUMMARY:Воскресное всенощное бдение
+DESCRIPTION:Иосифа Обручника\, Давида царя и Иа
+ кова\, брата Господня.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270110T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270110T091500
+DTEND;TZID=Europe/Paris:20270110T120000
+SUMMARY:Литургия
+DESCRIPTION:Иосифа Обручника\, Давида царя и Иа
+ кова\, брата Господня.\n\n9:15 – Исповедь.\n9:3
+ 0 – 3-й и 6-й часы.\n10:00 – Литургия.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270112T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270112T170000
+DTEND;TZID=Europe/Paris:20270112T173000
+SUMMARY:Молебен св. Паисию Святогорцу
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270113T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270113T170000
+DTEND;TZID=Europe/Paris:20270113T183000
+SUMMARY:Вечернее богослужение накануне дня 
+ совершения литургии
+DESCRIPTION:По плоти обрезание Господа Бога и 
+ Спасителя нашего Иисуса Христа.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270114T0815@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270114T081500
+DTEND;TZID=Europe/Paris:20270114T113000
+SUMMARY:Литургия св. Василия Великого
+DESCRIPTION:По плоти обрезание Господа Бога и 
+ Спасителя нашего Иисуса Христа.\n\n8:15 – Н
+ ачало исповеди.\n8:40 – 3-й и 6-й часы.\n9:00 – Л
+ итургия св. Василия Великого.\n\nСвт. Васи
+ лия Великого\, архиепископа Кесарии Капп
+ адокийской.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270115T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270115T170000
+DTEND;TZID=Europe/Paris:20270115T174500
+SUMMARY:Панихида
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270116T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270116T170000
+DTEND;TZID=Europe/Paris:20270116T190000
+SUMMARY:Воскресное всенощное бдение
+DESCRIPTION:Собор 70-ти апостолов.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270117T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270117T091500
+DTEND;TZID=Europe/Paris:20270117T120000
+SUMMARY:Литургия
+DESCRIPTION:Собор 70-ти апостолов.\n\n9:15 – Испове
+ дь.\n9:30 – 3-й и 6-й часы.\n10:00 – Литургия.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270118T0800@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270118T080000
+DTEND;TZID=Europe/Paris:20270118T104500
+SUMMARY:Литургия Василия Великого
+DESCRIPTION:Навечерие Богоявления (Крещенский
+  сочельник)\n\n8:00 – Начало исповеди.\n8:15 – 
+ Царские часы. (1-й\, 3-й\, 6-й\, 9-й час). Изобра
+ зительны. Великая Вечерня.\nЛитургия Вас
+ илия Великого.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270118T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270118T170000
+DTEND;TZID=Europe/Paris:20270118T190000
+SUMMARY:Всенощное бдение праздника Богоявле
+ ния
+DESCRIPTION:Богоявление. Крещение Господа Бог
+ а и Спаса нашего Иисуса Христа.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270119T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270119T091500
+DTEND;TZID=Europe/Paris:20270119T120000
+SUMMARY:Литургия. Великое освящение воды. Хр
+ ам открыт для молитвы и раздачи Крещенск
+ ой воды до 18:00
+DESCRIPTION:Богоявление. Крещение Господа Бог
+ а и Спаса нашего Иисуса Христа.\n\n9:15 – Ис
+ поведь.\n9:30 – 3-й и 6-й часы.\n10:00 – Литургия
+ . Великое освящение воды. Храм открыт для
+  молитвы и раздачи Крещенской воды до 18:00
+ .
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270120T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270120T170000
+DTEND;TZID=Europe/Paris:20270120T173000
+SUMMARY:Молебен св. Иоанну Крестителю
+DESCRIPTION:Собор Пророка\, Предтечи и Крестит
+ еля Господня Иоанна.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270121T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270121T170000
+DTEND;TZID=Europe/Paris:20270121T173000
+SUMMARY:Молебен св. Николая Чудотворцу
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270122T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270122T170000
+DTEND;TZID=Europe/Paris:20270122T174500
+SUMMARY:Панихида
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270123T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270123T170000
+DTEND;TZID=Europe/Paris:20270123T190000
+SUMMARY:Воскресное всенощное бдение
+DESCRIPTION:Прп. Феодосия Великого\, общих жити
+ й начальника.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270124T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270124T091500
+DTEND;TZID=Europe/Paris:20270124T120000
+SUMMARY:Литургия
+DESCRIPTION:Прп. Феодосия Великого\, общих жити
+ й начальника.\n\n9:15 – Исповедь.\n9:30 – 3-й и 6
+ -й часы.\n10:00 – Литургия.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270129T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270129T170000
+DTEND;TZID=Europe/Paris:20270129T174500
+SUMMARY:Панихида
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270130T1700@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
+SUMMARY:Воскресное всенощное бдение
+DESCRIPTION:Свтт. Афанасия Великого и Кирилла\,
+  архиепископов Александрийских.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ruhram-20270131T0915@translit.github.io
+DTSTAMP:20261220T045931Z
+CREATED:20261220T045931Z
+LAST-MODIFIED:20261220T045931Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Paris:20270131T091500
+DTEND;TZID=Europe/Paris:20270131T120000
+SUMMARY:Литургия
+DESCRIPTION:Свтт. Афанасия Великого и Кирилла\,
+  архиепископов Александрийских.\n\n9:15 – И
+ споведь.\n9:30 – 3-й и 6-й часы.\n10:00 – Литурги
+ я.
+LOCATION:Eglise de Tous les Saints\n106 Rue du Général Conrad\, 67000 Str
+ asbourg\, France
+GEO:48.590348;7.786775
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="106 Rue du Général Conra
+ d, 67000 Strasbourg, France";X-APPLE-RADIUS=70;X-TITLE="Eglise de Tous les
+  Saints":geo:48.590348,7.786775
+URL:https://www.ruhram.eu/ru/calendar/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR
